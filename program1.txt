@@ -1,0 +1,56 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct calendar
+{
+    char *dayName;
+    int date;
+    char *description;
+} week[7];
+
+void create()
+{
+    int i;
+    for (i = 0; i < 7; i++)
+    {
+        week[i].dayName = (char *)malloc(20 * sizeof(char));
+        week[i].description = (char *)malloc(50 * sizeof(char));
+    }
+}
+
+void read()
+{
+    int i;
+    for (i = 0; i < 7; i++)
+    {
+        printf("\nEnter the name of the day: ");
+        scanf("%s", week[i].dayName);
+
+        printf("Enter the date of the day: ");
+        scanf("%d", &week[i].date);
+
+        printf("Enter the description of the activity of the day: ");
+        scanf(" %[^\n]", week[i].description);
+    }
+}
+
+void display()
+{
+    int i;
+    for (i = 0; i < 7; i++)
+    {
+        printf("\nName of the day: %s", week[i].dayName);
+        printf("\nDate of the day: %d", week[i].date);
+        printf("\nActivity of the day: %s", week[i].description);
+        printf("\n");
+    }
+}
+
+void main()
+{
+    create();
+    read();
+    display();
+}
+

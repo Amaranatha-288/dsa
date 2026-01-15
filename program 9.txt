@@ -1,0 +1,177 @@
+#include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
+#include <conio.h>
+
+struct node
+{
+    int expo, coef;
+    struct node *link;
+};
+
+typedef struct node *POLY;
+
+POLY insert(POLY head, POLY temp)
+{
+    POLY cur = head->link;
+    while (cur->link != head)
+    {
+        cur = cur->link;
+    }
+    cur->link = temp;
+    temp->link = head;
+    return head;
+}
+
+POLY create()
+{
+    POLY head, temp;
+    int n, i;
+    head = (struct node *)malloc(sizeof(struct node));
+    head->link = head;
+    printf("\nEnter the number of terms in polynomial:");
+    scanf("%d", &n);
+    for (i = 1; i <= n; i++)
+    {
+        temp = (struct node *)malloc(sizeof(struct node));
+        printf("Enter the Coefficient and Exponant:");
+        scanf("%d%d", &temp->coef, &temp->expo);
+        head = insert(head, temp);
+    }
+    return head;
+}
+
+POLY add(POLY h1, POLY h2)
+{
+    POLY cur1, cur2, head, temp;
+    int texpo, tcoef;
+    head = (struct node *)malloc(sizeof(struct node));
+    head->link = head;
+    cur1 = h1->link;
+    cur2 = h2->link;
+
+    while (cur1 != h1 && cur2 != h2)
+    {
+        if (cur1->expo == cur2->expo)
+        {
+            texpo = cur1->expo;
+            tcoef = cur1->coef + cur2->coef;
+            cur1 = cur1->link;
+            cur2 = cur2->link;
+        }
+        else if (cur1->expo > cur2->expo)
+        {
+            texpo = cur1->expo;
+            tcoef = cur1->coef;
+            cur1 = cur1->link;
+        }
+        else
+        {
+            texpo = cur2->expo;
+            tcoef = cur2->coef;
+            cur2 = cur2->link;
+        }
+
+        temp = (struct node *)malloc(sizeof(struct node));
+        temp->expo = texpo;
+        temp->coef = tcoef;
+        head = insert(head, temp);
+    }
+
+    while (cur1 != h1)
+    {
+        head = insert(head, temp);
+        cur1 = cur1->link;
+    }
+
+    while (cur2 != h2)
+    {
+        head = insert(head, temp);
+        cur2 = cur2->link;
+    }
+
+    return head;
+}
+
+void eval(POLY head)
+{
+    int x, result = 0;
+    POLY cur;
+
+    if (head->link == head)
+    {
+        printf("Polynomial is Empty:Cannot evaluate");
+    }
+    else
+    {
+        printf("\nEnter value of X:");
+        scanf("%d", &x);
+        cur = head->link;
+        while (cur != head)
+        {
+            result = result + cur->coef * pow(x, cur->expo);
+            cur = cur->link;
+        }
+    }
+    printf("\n\nValue of polynomial=%d\n", result);
+}
+
+void display(POLY head)
+{
+    POLY cur;
+    if (head->link == head)
+    {
+        printf("Empty List\n");
+        return;
+    }
+    printf("Polynomial= ");
+    cur = head->link;
+    while (cur != head)
+    {
+        printf("%dX^%d", cur->coef, cur->expo);
+        if (cur->link != head)
+            printf(" + ");
+        cur = cur->link;
+    }
+}
+
+void main()
+{
+    POLY h1, h2, sum;
+    int ch;
+
+    for (;;)
+    {
+        printf("\n\t----------------MENU -------------");
+        printf("\n\tPolynomial Operations :\n");
+        printf("1.Add\n2.Evaluate\n3.Exit\n");
+        printf("\nEnter your choice==>");
+        scanf("%d", &ch);
+
+        switch (ch)
+        {
+        case 1:
+            h1 = create();
+            display(h1);
+            h2 = create();
+            display(h2);
+            sum = add(h1, h2);
+            printf("\nThe sum of two ");
+            display(sum);
+            break;
+
+        case 2:
+            h1 = create();
+            display(h1);
+            eval(h1);
+            break;
+
+        case 3:
+            exit(0);
+
+        default:
+            printf("\n\n\tInvalid choice");
+            break;
+        }
+    }
+}

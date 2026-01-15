@@ -1,0 +1,95 @@
+#include <stdio.h>
+#include <conio.h>
+#include <string.h>
+int top = -1, pos = 0;
+char symbol, temp, infix[20], stack[20], postfix[20];
+
+void push(char symbol)
+{
+ stack[++top] = symbol;
+}
+
+char pop()
+{
+ return (stack[top--]);
+}
+
+int preced(char symbol)
+{
+ int p;
+ switch (symbol)
+ {
+ case '^':
+ p = 3;
+ break;
+ case '/':
+ case '*':
+ case '%':
+ p = 2;
+ break;
+ case '+':
+ case '-':
+ p = 1;
+ break;
+ case ')':
+ case '(':
+ p = 0;
+ break;
+ case '#':
+ p = -1;
+ break;
+ }
+ return (p);
+}
+
+void ifix_pfix()
+{
+ int i = 0;
+ push('#');
+ while (i < strlen(infix))
+ {
+ symbol = infix[i];
+ switch (symbol)
+ {
+ case '(':
+ push(symbol);
+ break;
+ case ')':
+ temp = pop();
+ while (temp != '(')
+ {
+ postfix[pos++] = temp;
+ temp = pop();
+ }
+ break;
+ case '^':
+ case '+':
+ case '-':
+ case '*':
+ case '/':
+ case '%':
+ while (preced(stack[top]) >= preced(symbol))
+ {
+ postfix[pos++] = pop();
+ }
+ push(symbol);
+ break;
+ default:
+ postfix[pos++] = symbol;
+ break;
+ }
+ i++;
+ }
+ while (top > 0)
+ {
+ postfix[pos++] = pop();
+ }
+}
+
+void main()
+{
+ printf("Enter the Infix expression--->");
+ scanf("%s", infix);
+ ifix_pfix();
+ printf("Postfix expression is---> %s\n", postfix);
+}

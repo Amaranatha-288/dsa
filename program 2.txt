@@ -1,0 +1,64 @@
+#include <stdio.h>
+
+char str[100], pat[100], rep[100], ans[100];
+int s1, s2, j, c, k, flag = 0;
+
+void read()
+{
+    printf("\nEnter a string \n");
+    gets(str);
+
+    printf("\nEnter a pattern string to search \n");
+    gets(pat);
+
+    printf("\nEnter a replace string \n");
+    gets(rep);
+}
+
+void search()
+{
+    s1 = s2 = c = j = 0;
+
+    while (str[c] != '\0')
+    {
+        if (str[s1] == pat[s2])
+        {
+            s1++;
+            s2++;
+
+            if (pat[s2] == '\0')
+            {
+                for (k = 0; rep[k] != '\0'; k++, j++)
+                    ans[j] = rep[k];
+
+                s2 = 0;
+                c = s1;
+                flag = 1;
+            }
+        }
+        else
+        {
+            ans[j] = str[c];
+            j++;
+            c++;
+            s1 = c;
+            s2 = 0;
+        }
+    }
+
+    if (flag == 0)
+    {
+        printf("OOPS!!! Pattern Not found!!!!!\n");
+    }
+    else
+    {
+        ans[j] = '\0';
+        printf("\nThe resultant string is\n%s", ans);
+    }
+}
+
+void main()
+{
+    read();
+    search();
+}

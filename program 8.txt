@@ -1,0 +1,204 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <conio.h>
+
+
+struct node
+{
+    int ssn, sal;
+    char name[20], dept[10], desg[20], phno[15];
+    struct node *next;
+    struct node *prev;
+};
+
+typedef struct node *NODE;
+
+NODE first, last, temp, cur;
+int count = 0;
+
+void create()
+{
+    temp = (struct node *)malloc(sizeof(struct node));
+    temp->next = NULL;
+    temp->prev = NULL;
+
+    printf("\n Enter the SSN:");
+    scanf("%d", &temp->ssn);
+
+    printf("\n Enter the Name:");
+    scanf("%s", temp->name);
+
+    printf("\n Enter the dept:");
+    scanf("%s", temp->dept);
+
+    printf("\n Enter the designation:");
+    scanf("%s", temp->desg);
+
+    printf("\n Enter the salary:");
+    scanf("%d", &temp->sal);
+
+    printf("\n Enter the Contact Number:");
+    scanf("%s", temp->phno);
+}
+
+void insertAtFrontDLL()
+{
+    create();
+    if (first == NULL)
+    {
+        first = last = temp;
+    }
+    else
+    {
+        temp->next = first;
+        first->prev = temp;
+        first = temp;
+    }
+    count++;
+    printf(" No of employees = %d ", count);
+}
+
+void insertAtRearDLL()
+{
+    create();
+    if (first == NULL)
+    {
+        first = last = temp;
+    }
+    else
+    {
+        last->next = temp;
+        temp->prev = last;
+        last = temp;
+    }
+    count++;
+    printf(" No of employees = %d ", count);
+}
+
+void deleteAtFrontDLL()
+{
+    if (first == NULL)
+    {
+        printf("List is empty");
+    }
+    else if (first == last)
+    {
+        printf("The record is deleted from the front of the DLL\n");
+        free(first);
+        count--;
+        printf("No of employees = %d ", count);
+        first = last = NULL;
+    }
+    else
+    {
+        cur = first;
+        first = first->next;
+        first->prev = NULL;
+        printf("The record is deleted from the front of the DLL\n");
+        free(cur);
+        count--;
+        printf("No of employees = %d ", count);
+    }
+}
+
+void deleteAtRearDLL()
+{
+    if (first == NULL)
+    {
+        printf("List empty");
+    }
+    else if (last == first)
+    {
+        printf("The record is deleted from the rear of the DLL\n");
+        free(last);
+        count--;
+        printf("No of employees = %d ", count);
+        last = first = NULL;
+    }
+    else
+    {
+        cur = last;
+        last = last->prev;
+        last->next = NULL;
+        printf("The record is deleted from the rear of the DLL\n");
+        free(cur);
+        count--;
+        printf("No of employees = %d ", count);
+    }
+}
+
+void displayDLL()
+{
+    if (first == NULL)
+    {
+        printf("List is empty");
+    }
+    else
+    {
+        printf("\n The contents of the list are\n");
+        printf("|-SSN-|-NAME-|-DEPT-|-DESIGNATION-|-SALARY-|-PHONE NO-\n");
+        cur = first;
+        while (cur != NULL)
+        {
+            printf("%d\t%s\t%s\t%s\t%d\t%s\n",
+                   cur->ssn, cur->name, cur->dept,
+                   cur->desg, cur->sal, cur->phno);
+            cur = cur->next;
+        }
+        printf("No of employees = %d ", count);
+    }
+}
+
+void main()
+{
+    int ch, n, i;
+    first = last = NULL;
+
+    for (;;)
+    {
+        printf("\n--------MENU-----------\n");
+        printf("\n1.Insert a node at the front of DLL");
+        printf("\n2.Insert a node at the rear of DLL");
+        printf("\n3.Delete a node from front of DLL");
+        printf("\n4.Delete a node from the rear of DLL");
+        printf("\n5.Display the contents of DLL");
+        printf("\n6.Exit");
+        printf("\n----------------------------------\n");
+        printf("\nEnter your choice:");
+        scanf("%d", &ch);
+
+        switch (ch)
+        {
+        case 1:
+            printf("\n Enter no of employees : ");
+            scanf("%d", &n);
+            for (i = 0; i < n; i++)
+                insertAtFrontDLL();
+            break;
+
+        case 2:
+            insertAtRearDLL();
+            break;
+
+        case 3:
+            deleteAtFrontDLL();
+            break;
+
+        case 4:
+            deleteAtRearDLL();
+            break;
+
+        case 5:
+            displayDLL();
+            break;
+
+        case 6:
+            exit(0);
+
+        default:
+            printf("Invalid choice");
+            getch();
+
+        }
+    }
+}

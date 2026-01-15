@@ -1,0 +1,162 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *leftChild, *rightChild;
+};
+
+typedef struct node *NODE;
+
+NODE insert(NODE root)
+{
+    NODE temp, cur, prev;
+    int item;
+    printf("\nEnter the element:");
+    scanf("%d", &item);
+
+    temp = (struct node *)malloc(sizeof(struct node));
+    temp->leftChild = NULL;
+    temp->rightChild = NULL;
+    temp->data = item;
+
+    if (root == NULL)
+        return temp;
+
+    prev = NULL;
+    cur = root;
+
+    while (cur != NULL)
+    {
+        prev = cur;
+        if (item == cur->data)
+        {
+            printf("Duplicate items are not allowed");
+            free(temp);
+            return root;
+        }
+        if (item < cur->data)
+            cur = cur->leftChild;
+        else
+            cur = cur->rightChild;
+    }
+
+    if (item < prev->data)
+        prev->leftChild = temp;
+    else
+        prev->rightChild = temp;
+
+    return root;
+}
+
+void inorder(NODE root)
+{
+    if (root != NULL)
+    {
+        inorder(root->leftChild);
+        printf("%d\t", root->data);
+        inorder(root->rightChild);
+    }
+}
+
+void preorder(NODE root)
+{
+    if (root != NULL)
+    {
+        printf("%d\t", root->data);
+        preorder(root->leftChild);
+        preorder(root->rightChild);
+    }
+}
+
+void postorder(NODE root)
+{
+    if (root != NULL)
+    {
+        postorder(root->leftChild);
+        postorder(root->rightChild);
+        printf("%d\t", root->data);
+    }
+}
+
+NODE search(NODE root, int key)
+{
+    NODE cur;
+
+    if (root == NULL)
+        return NULL;
+
+    cur = root;
+
+    while (cur != NULL)
+    {
+        if (key == cur->data)
+            return cur;
+
+        if (key < cur->data)
+            cur = cur->leftChild;
+        else
+            cur = cur->rightChild;
+    }
+    return NULL;
+}
+
+void main()
+{
+    int choice, key;
+    NODE root = NULL, cur, parent;
+
+    while (1)
+    {
+        printf("\n---------MENU---------\n");
+        printf("\n1.Create");
+        printf("\n2.Traverse the Tree in Preorder, Inorder, Postorder");
+        printf("\n3.Search");
+        printf("\n4.Exit");
+        printf("\n----------------------");
+        printf("\nEnter your choice : ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+        case 1:
+            root = insert(root);
+            break;
+
+        case 2:
+            if (root == NULL)
+                printf("Tree is not created");
+            else
+            {
+                printf("\nThe Inorder traversal: ");
+                inorder(root);
+
+                printf("\nThe Preorder traversal: ");
+                preorder(root);
+
+                printf("\nThe Postorder traversal: ");
+                postorder(root);
+            }
+            break;
+
+        case 3:
+            printf("\nEnter the element to be searched:");
+            scanf("%d", &key);
+
+            cur = search(root, key);
+
+            if (cur == NULL)
+                printf("Element does not exists\n");
+            else
+                printf("\nThe element %d found", cur->data);
+            break;
+
+        case 4:
+            exit(0);
+
+        default:
+            printf("Invalid choice");
+        }
+    }
+}

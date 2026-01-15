@@ -1,0 +1,117 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX_ADDR 3
+
+struct employee
+{
+    int emp_id, emp_age;
+    char emp_name[25];
+};
+
+struct employee emp[MAX_ADDR];
+
+int hash(int key);
+
+int main()
+{
+    int i, j, ch, count = 0, index;
+    int haddr, id, flag;
+
+    /* Initialize emp_id to 0 (important fix) */
+    for (i = 0; i < MAX_ADDR; i++)
+    {
+        emp[i].emp_id = 0;
+    }
+
+    while (1)
+    {
+        printf("\nEnter\n1. Insert record");
+        printf("\n2. Search record");
+        printf("\n3. Exit\n");
+        scanf("%d", &ch);
+
+        switch (ch)
+        {
+            case 1:
+                if (count == MAX_ADDR)
+                {
+                    printf("No free address space\n");
+                    break;
+                }
+
+                printf("Enter employee id: ");
+                scanf("%d", &id);
+
+                haddr = hash(id);
+                printf("Home address is %d\n", haddr);
+
+                for (i = 0; i < MAX_ADDR; i++)
+                {
+                    index = (haddr + i) % MAX_ADDR;
+
+                    if (emp[index].emp_id == 0)
+                    {
+                        emp[index].emp_id = id;
+
+                        printf("Enter employee name: ");
+                        scanf("%s", emp[index].emp_name);
+
+                        printf("Enter employee age: ");
+                        scanf("%d", &emp[index].emp_age);
+
+                        count++;
+                        printf("Successfully inserted at address %d\n", index);
+                        break;
+                    }
+                }
+                break;
+
+            case 2:
+                flag = 0;
+
+                printf("Enter employee id to search: ");
+                scanf("%d", &id);
+
+                haddr = hash(id);
+
+                for (j = 0; j < MAX_ADDR; j++)
+                {
+                    index = (haddr + j) % MAX_ADDR;
+
+                    if (emp[index].emp_id == 0)
+                    {
+                        break;
+                    }
+                    else if (emp[index].emp_id == id)
+                    {
+                        printf("Employee ID   : %d\n", emp[index].emp_id);
+                        printf("Employee Name : %s\n", emp[index].emp_name);
+                        printf("Employee Age  : %d\n", emp[index].emp_age);
+                        printf("Search Length : %d\n", j + 1);
+                        flag = 1;
+                        break;
+                    }
+                }
+
+                if (flag == 0)
+                {
+                    printf("Key not present\n");
+                }
+                break;
+
+            case 3:
+                exit(0);
+
+            default:
+                printf("Invalid choice\n");
+        }
+    }
+
+    return 0;
+}
+
+int hash(int key)
+{
+    return key % MAX_ADDR;
+}

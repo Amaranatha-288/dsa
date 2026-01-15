@@ -1,0 +1,92 @@
+#include <stdio.h>
+#include <math.h>
+#include <string.h>
+#include <conio.h>
+#define MAX 20
+
+float stack[MAX];
+char postfix[MAX];
+int top=-1;
+
+int isoperand(char x)
+{
+    if (x >= '0' && x <= '9')
+        return 1;
+    else
+        return 0;
+}
+
+void push(float x)
+{
+    stack[++top] = x;
+}
+
+float pop()
+{
+    return stack[top--];
+}
+
+float operate(float op1, float op2, char a)
+{
+    float res;
+    switch (a)
+    {
+        case '+': res = op2 + op1; break;
+        case '-': res = op2 - op1; break;
+        case '*': res = op2 * op1; break;
+        case '/': res = op2 / op1; break;
+        case '^': res = pow(op2, op1); break;
+    }
+    return res;
+}
+
+void main()
+{
+    int i = 0;
+    float ans, op1, op2;
+    char symbol;
+    printf("Enter Expression:");
+    scanf("%s", postfix);
+    while (i < strlen(postfix))
+    {
+        symbol = postfix[i];
+        if (isoperand(symbol))
+            push(symbol-48);
+        else
+        {
+            op1 = pop();
+            op2 = pop();
+            ans = operate(op1, op2, symbol);
+            push(ans);
+            printf("%.2f %c %.2f = %.2f\n", op2, symbol, op1, ans);
+        }
+        i++;
+    }
+    printf("%s = %.2f", postfix, stack[top]);
+    getch();
+}
+
+// Tower of Hanoi program
+#include <stdio.h>
+#include <conio.h>
+
+void towers(int num, char source, char dest, char aux)
+{
+    if (num == 1)
+    {
+        printf("\n Move disk 1 from peg %c to peg %c", source, dest);
+        return;
+    }
+    towers(num - 1, source, aux, dest);
+    printf("\n Move disk %d from peg %c to peg %c", num, source, dest);
+    towers(num - 1, aux, dest, source);
+}
+
+void main()
+{
+    int num;
+    printf("Enter the number of disks : ");
+    scanf("%d", &num);
+    printf("The sequence of moves involved in the Tower of Hanoi are :\n");
+    towers(num, 'A', 'C', 'B');
+}

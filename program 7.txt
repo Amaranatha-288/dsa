@@ -1,0 +1,188 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    char usn[20];
+    char name[50];
+    char branch[25];
+    int sem;
+    char phno[13];
+    struct node *link;
+};
+
+typedef struct node *NODE;
+
+NODE first = NULL, temp, cur, prev;
+
+/* Macro for memory allocation */
+#define MALLOC(p, n, type)               \
+    p = (type *)malloc(n * sizeof(type));\
+    if (p == NULL)                      \
+    {                                   \
+        printf("Insufficient Memory\n");\
+        exit(0);                        \
+    }
+
+void read()
+{
+    printf("\nEnter the Name      : ");
+    scanf("%s", temp->name);
+
+    printf("Enter the USN       : ");
+    scanf("%s", temp->usn);
+
+    printf("Enter the Semester  : ");
+    scanf("%d", &temp->sem);
+
+    printf("Enter the Branch    : ");
+    scanf("%s", temp->branch);
+
+    printf("Enter the Phone No  : ");
+    scanf("%s", temp->phno);
+}
+
+void insertFrontSLL()
+{
+    MALLOC(temp, 1, struct node);
+    read();
+    temp->link = first;
+    first = temp;
+}
+
+void insertRearSLL()
+{
+    MALLOC(temp, 1, struct node);
+    read();
+    temp->link = NULL;
+
+    if (first == NULL)
+    {
+        first = temp;
+        return;
+    }
+
+    cur = first;
+    while (cur->link != NULL)
+        cur = cur->link;
+
+    cur->link = temp;
+}
+
+void displaySLL()
+{
+    if (first == NULL)
+    {
+        printf("\n**** List is Empty ****\n");
+        return;
+    }
+
+    printf("\nThe contents of the list are:\n");
+    printf("Name\tUSN\tBranch\tSem\tPhone No\n");
+    printf("-------------------------------------------\n");
+
+    cur = first;
+    while (cur != NULL)
+    {
+        printf("%s\t%s\t%s\t%d\t%s\n",
+               cur->name,
+               cur->usn,
+               cur->branch,
+               cur->sem,
+               cur->phno);
+        cur = cur->link;
+    }
+}
+
+void deleteFrontSLL()
+{
+    if (first == NULL)
+    {
+        printf("\n*** List is Empty ***\n");
+        return;
+    }
+
+    cur = first;
+    first = first->link;
+
+    printf("\n*** Record Deleted for USN: %s ***\n", cur->usn);
+    free(cur);
+}
+
+void deleteRearSLL()
+{
+    if (first == NULL)
+    {
+        printf("\n*** List is Empty ***\n");
+        return;
+    }
+
+    if (first->link == NULL)
+    {
+        printf("\n*** Record Deleted for USN: %s ***\n", first->usn);
+        free(first);
+        first = NULL;
+        return;
+    }
+
+    prev = NULL;
+    cur = first;
+
+    while (cur->link != NULL)
+    {
+        prev = cur;
+        cur = cur->link;
+    }
+
+    printf("\n*** Record Deleted for USN: %s ***\n", cur->usn);
+    prev->link = NULL;
+    free(cur);
+}
+
+void main()
+{
+    int ch;
+
+    for (;;)
+    {
+        printf("\n------- MAIN MENU -------\n");
+        printf("1. Insert Front\n");
+        printf("2. Insert Rear\n");
+        printf("3. Delete Front\n");
+        printf("4. Delete Rear\n");
+        printf("5. Display\n");
+        printf("6. Exit\n");
+        printf("-------------------------\n");
+        printf("Enter your choice: ");
+        scanf("%d", &ch);
+
+        switch (ch)
+        {
+            case 1:
+                insertFrontSLL();
+                break;
+
+            case 2:
+                insertRearSLL();
+                break;
+
+            case 3:
+                deleteFrontSLL();
+                break;
+
+            case 4:
+                deleteRearSLL();
+                break;
+
+            case 5:
+                displaySLL();
+                break;
+
+            case 6:
+                exit(0);
+
+            default:
+                printf("\nInvalid Choice\n");
+        }
+    }
+}
